@@ -1,0 +1,48 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Python 3.12.3
+664
+Build completed successfully (40 jobs).
+664 type and transitive axiom reports pass; multiline positive and 5 negative controls pass
+replaying Split
+replaying Records
+replaying Word
+replaying MinCut
+replaying Contrib
+replaying Step
+replaying Forest
+replaying Separation
+replaying Growth
+replaying Relabel
+replaying PsiData
+replaying PsiForward
+replaying PsiRestore
+replaying PsiInverse
+replaying PsiStandard
+replaying PsiChecks
+replaying PsiLabel
+replaying Marks
+replaying Bridge
+replaying Signature
+replaying Weight
+replaying Correction
+replaying Transport
+replaying Parent
+replaying Branch
+replaying Pairs
+replaying Interface
+replaying Align
+replaying Shift
+replaying Edge
+replaying Filters
+replaying Multiplicity
+replaying BranchCases
+replaying BranchExact
+replaying BranchRank
+replaying BranchBridge
+replaying Canonical
+replaying P32
+replaying Claim
+replaying Audit
+verification OK
+Verification complete

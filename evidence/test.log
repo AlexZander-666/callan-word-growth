@@ -1,0 +1,12 @@
+definition, sample, mutation, dependency and static-section checks OK
+direct 686 edges checked each way abf2312e17dc1067fe842bcaca5a72657a2d8a0dab95e49c34a2d84ae7949b40 wall 0.2753 CPU 0.2747
+select_word 686 edges checked each way abf2312e17dc1067fe842bcaca5a72657a2d8a0dab95e49c34a2d84ae7949b40 wall 0.2646 CPU 0.2646
+all nonempty outputs through 6 covered exactly once
+direct 28 edges checked each way 2551f2df261ae3876f0ada2b4782b3c2938caa6f7ddfe4ee799ab1a6b0b659f8 wall 0.057 CPU 0.057
+select_word 28 edges checked each way 2551f2df261ae3876f0ada2b4782b3c2938caa6f7ddfe4ee799ab1a6b0b659f8 wall 0.0133 CPU 0.0133
+all orders 144000 unpruned pass avoidance/tops/k 453 prefix-complete 202
+all orders 385313 unpruned pass avoidance/tops/k 10052 prefix-complete 6723
+direct 3893 edges checked each way 99e94845b1bef5979098032638ee4cbaad1886c37d838bd91b58fee58b76ee10 wall 8.717 CPU 8.7128
+select_word 3893 edges checked each way 99e94845b1bef5979098032638ee4cbaad1886c37d838bd91b58fee58b76ee10 wall 4.9128 CPU 4.9099
+all nonempty outputs through 7 covered exactly once
+verification OK

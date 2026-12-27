@@ -1,0 +1,3 @@
+NVIDIA DGX Spark. CPU only. Installed Lean Standard Library. Fresh checkout at 0716623b25a5d719d73764d85b6781df7d00d6c4.
+spark-math-verify --cpu 1 --memory-mib 2048 --wait-seconds 100 -- /usr/bin/nice -n 12 bash scripts/verify.sh
+The recorded exit code includes admission. Internal admission identifiers are kept separately.
