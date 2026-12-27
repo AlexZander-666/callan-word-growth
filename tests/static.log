@@ -1,0 +1,9 @@
+263514 2 positions [3, 4, 5, 6] omitted correction [3, 2, 5, 6]
+n 0 legal 1 comparisons 0
+n 1 legal 1 comparisons 0
+n 2 legal 2 comparisons 1
+n 3 legal 6 comparisons 6
+n 4 legal 23 comparisons 35
+n 5 legal 105 comparisons 216
+n 6 legal 549 comparisons 1430
+n 7 legal 3207 comparisons 10144

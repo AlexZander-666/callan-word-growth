@@ -1,0 +1,6 @@
+name = "P32"
+version = "1.0.0"
+defaultTargets = ["P32"]
+[[lean_lib]]
+name = "P32"
+roots = ["Split", "Records", "Word", "MinCut", "Contrib", "Step", "Forest", "Separation", "Growth", "Relabel", "PsiData", "PsiForward", "PsiRestore", "PsiInverse", "PsiStandard", "PsiChecks", "PsiLabel", "Marks", "Bridge", "Signature", "Weight", "Correction", "Transport", "Parent", "Branch", "Pairs", "Interface", "Align", "Shift", "Edge", "Filters", "Multiplicity", "BranchCases", "BranchExact", "BranchRank", "BranchBridge", "Canonical", "P32"]

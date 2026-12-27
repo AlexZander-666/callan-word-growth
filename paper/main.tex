@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A word rule for each Callan growth operation on 23-1-4 avoiders},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathsf E}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\st}{\operatorname{std}}
+\newcommand{\Leaf}{\operatorname{Leaves}}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\join}{\mathbin{\Vert}}
+\title{A word rule for each Callan growth operation\\on $23$-$1$-$4$ avoiders}
+\author{Bowen Zuo\thanks{East China University of Science and Technology. \texttt{blackwhitez246@gmail.com}}\qquad
+Xiaojuan Luo\thanks{Corresponding author. East China University of Science and Technology. \texttt{luoxj@ecust.edu.cn}}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a permutation avoiding $23$-$1$-$4$, we specify the child corresponding to each consecutive interval of root children under the Beaton--Britt bijection. We also recover the parent and the interval from the child. A signed sum over pairs of positions measures how far the associated vertex lies from the left edge of a level cut. The scans in this sum use the minimum between the two positions. The algorithm tests orders of the output letters using comparisons on words. It has a factorial times polynomial upper bound and requires linear working space.
+\end{abstract}
+
+\section{Which growth is being computed?}
+Let $\Pa_n$ consist of permutations $W$ of $[n]$ with no indices
+$i<i+1<h<t$ such that $W_h<W_i<W_{i+1}<W_t$. Include the empty word.
+Write $k(W)$ for the number of letters smaller than all letters to their right.
+In a Callan tree the root is 0, the labels are $0,\ldots,n$, they increase along paths from the root, and the leaves increase from left to right.
+Beaton and Britt~\cite[Sections 2, 5 and 6.1]{BB} give a bijection $\Psi$ to these trees, with root degree $k(W)$, and ask for direct growth on words. We specify the individual operations in their transported growth. Here direct means a selection by tests on letters and positions, with no computation of the tree or of its construction history. We make no claim of efficient local insertion.
+
+Keep the root fixed and increase every old nonroot label by one. Operation $\E$ inserts a new leftmost leaf 1 at the root. Operation $(a,j)$ replaces the $j$ consecutive root branches starting at position $a$ by a vertex 1 with those branches as its ordered children. Write $\Omega_e$ for the indicated operation.
+\begin{theorem}\label{main}
+For every $n\ge0$, $W\in\Pa_n$ and
+\[
+ e\in\{\E\}\cup\{(a,j):1\le j\le k(W),\quad 1\le a\le k(W)-j+1\},
+\]
+the rule in Section~\ref{rule} returns exactly one word $V\in\Pa_{n+1}$ and
+$V=\Psi^{-1}\Omega_e\Psi(W)$. Its inverse returns exactly $(W,e)$ on $V$. Every nonempty avoider has such a parent and key. The empty word has no parent and admits only $\E$.
+\end{theorem}
+For example, appending a final rank to $123$ gives only $2341,1342,1243,1234$, whereas the specified growth gives seven words. He~\cite[Theorems 1--3]{He} gives both final-rank growth and a streaming evaluation of $\Psi$. We adopt the actual-label convention of that work in the proof. The joint distributions in~\cite[Theorem 2]{K} include a refinement by smallest ascent top. Even a full multiset of children cannot distinguish a swap of two keys at one parent.
+
+\section{The rule}\label{rule}
+For any word on distinct positive integers let $A(W)$ be its set of ascent tops, the values $W_h$ with $h>1$ and $W_{h-1}<W_h$. Write $N(W)$ for its other letters, including the first if present. The parameter $u$ on permutations is $\min A-1$ or $n$ when $A$ is empty. Throughout, indices start at one.
+
+At a descent bottom $i$ (so $i>1$ and $W_{i-1}>W_i$) take the longest contiguous interval $I_i$ immediately before $i$ whose letters all exceed $W_i$. Put $d_i=k(I_i)$ and initialize $b=\min I_i$. For a lower bound $s$, scan positions $p<i$ backwards, retaining just those with
+$W_p<\min W[p+1..i]$. Stop at the first such record below $s$.
+At each retained record at least $s$, take $R_p$ from $p+1$ up to but excluding the next letter below $W_p$, or to the end if none. Replace
+\[
+ b\gets\begin{cases}
+ b& b>W_{p+1},\\
+ \max\{c\in N(R_p):c<b\}&b\le W_{p+1}.
+ \end{cases}
+\]
+Write $b_i(s)$ for the result and $b_i=b_i(0)$. The first letter of $R_p$ is included in $N(R_p)$ regardless of the preceding comparison in $W$. Lemma~\ref{position} proves that the maximum exists.
+
+For $h>i$ let $z=\min W[i..h]$ and $t=b_i(z+1)$. With brackets denoting indicators, put
+\[
+ c_{ih}=\begin{cases}
+ 0&z=W_h,\\
+ [W_h>t]&z\ne W_h,\ W_{h-1}<W_h,\\
+ (1-d_h)[b_h(z)>t]&z\ne W_h,\ W_{h-1}>W_h,
+ \end{cases}
+ \qquad l_i=\sum_{h>i}c_{ih}.
+\]
+Thus the left bound excludes $z$ and the right bound includes it. The notation $z+1$ means strictly above $z$ even on an alphabet with gaps.
+
+Write $M(W,V)$ if for each descent bottom $i$ in $W$ there is a descent bottom $r$ in $V$ with
+\[
+ b_r(V)=b_i(W)+1,\qquad d_r(V)=d_i(W),\qquad
+ \sum_{h>r}c_{rh}(V)-\sum_{h>i}c_{ih}(W)=0.
+\]
+For an avoider $V$ of length at least two with $2\notin A(V)$, locate the unique descent bottom $s$ with $b_s=2$ and set $K(V)=(1+l_s,d_s)$.
+Adding an integer to a word or set translates each letter.
+\begin{itemize}
+\item For $\E$ send the empty word to $1$. Otherwise insert $0$ immediately before $1$ and then add one to all letters.
+\item For $(a,j)$ take the letters of $W+1$ and a new $1$. Select the order $V$ avoiding the pattern with
+\[
+ A(V)=A(W)+1,\quad k(V)=k(W)-j+1,\quad K(V)=(a,j),\quad M(W,V).
+\]
+\item For the inverse, return no value at the empty word. If $V$ is the singleton word or $2\in A(V)$, delete $1$, subtract one from each remaining letter and return the resulting word with $\E$.
+Otherwise read $(a,j)=K(V)$. Delete $1$ and subtract one as before, then select the order $W$ of these letters avoiding the pattern with
+\[
+ A(W)+1=A(V),\quad k(W)=k(V)+j-1,\quad M(W,V).
+\]
+Return $W$ with $(a,j)$.
+\end{itemize}
+Selection can simply try all orders. The ascent-top test in forward interval selection excludes 2, so $K$ is defined on every survivor. In the inverse direction $A(V)$ is fixed before the search. It does not depend on their enumeration order. Only the net difference is needed when comparing two old positions. The only one-sided sum used to return a key is for the new mark.
+
+\section{Cuts and the correction}
+In the proof we suppress the root and work with an ordered forest $F$ of increasing trees with distinct labels and increasing leaf order. At a threshold keep only vertices with labels at least the threshold, promoting the children of removed vertices in order. A vertex $x$ is a root at threshold $x$. Write $D_x$ for its number of children and $L_x$ for the number of roots preceding it there. The number of roots strictly above $t$ is
+\begin{equation}\label{balance}
+ H_F(t)=\sum_{x>t}(1-D_x).
+\end{equation}
+Indeed, all children of every retained vertex remain, so this counts vertices minus edges.
+
+\begin{lemma}\label{sep}
+The alphabet, the set of leaves and $(D_x,L_x)$ for each internal label determine the forest.
+\end{lemma}
+\begin{proof}
+Delete the minimum. As a leaf it must be the first root, since any earlier branch would contain a smaller leaf. As an internal vertex its children are promoted in place. Neither deletion changes cuts at larger labels. Induction from the empty forest determines the smaller forest. Reinsertion of an internal minimum covers exactly $D_x$ roots beginning at $L_x+1$.
+\end{proof}
+
+For a nonempty word $W$ with alphabet $x_1<\dots<x_m$ relabel $0,\ldots,m$ of $\Psi(\st W)$ in order by $x_1,\ldots,x_m,\infty$, where $\st$ takes relative ranks. Call this tree $B(W)$ and the forest below its root $F(W)$. Apply the correction $\theta$ of~\cite[Definition 3]{BB} in relative ranks to $F(W)$ and assign its labels in order from the alphabet of $W$, giving $C(W)$. For the empty word $B$ consists solely of $\infty$ and both forests are empty.
+
+\begin{lemma}\label{cor}
+For any nonempty forest with labels $x_2,\dots,x_m,\infty$ and virtual root $x_1$, let $p$ be the parent label of $\infty$. The correction with output labels $x_1,\dots,x_m$ preserves the number of roots, replaces the leaf $\infty$ by $p$ in the leaf set, and preserves the list of pairs $(D,L)$ in increasing order of internal labels. It is invertible.
+\end{lemma}
+\begin{proof}
+Use the priority of the three branches in Definition 3, with identity on the empty forest.
+If $\infty$ is a root, it is the last. Replace it by a leftmost leaf $x_1$. The old leaf lay to the right of every other vertex and the new leaf is below every other threshold. Here $p=x_1$.
+
+Otherwise, if $x_2$ is internal, promote its children. In the smaller forest take virtual root $x_2$. This preserves the value $p$ even if $\infty$ was a child of the removed vertex. Correct by induction and insert $x_1$ over the same interval of roots. The interval exists by preservation of the root count. The removed and inserted vertices have identical pairs and neither is visible in the higher cuts. The smaller correction accounts for the entire leaf replacement.
+
+In the remaining case delete the first leaf $x_2$ and correct by induction. The maximum was still off the root list, so the least output label $x_2$ is internal. Indeed the first branch alone produces a least leaf, as is also verified in this branch. Rename this internal vertex $x_1$ and put a leaf $x_2$ first in the root list. Move the immediate left neighbour of $x_1$ to be its first child and move its former last child to be the root immediately to its right. This includes the cases of an only child and of the new leaf itself being the neighbour. Leaf order is unchanged by the moves, and the new parent is least. The added root and the absorbed neighbour cancel in the left count, and one child enters and one leaves. In every higher internal cut the two moves have the same flattened order. The extra leaf is below these cuts. This proves all three assertions.
+
+For inversion use nonroot ranks. If 1 is a leaf undo the first branch by removing it, reducing ranks and appending the largest leaf. If 1 is internal, the first leaf is 2 and 1 is not the last root, undo the third branch. Promote the first child immediately to the left of 1 and move the following root to be the last child of 1. The leaf 2 could only be the first root or the first child of 1, since 1 is its only possible nonroot ancestor. It is now the first root. Delete it, standardize, invert the smaller correction and restore the least leaf on the left. Before the recursive inversion the minimum is internal, so afterwards the maximum is off the root list, as required.
+
+In every remaining case promote the children of 1, standardize, invert the smaller correction and regroup at the original position. If the smaller inversion produces a maximum on the root list, the promoted forest had least label a leaf. Thus the original first leaf was 2, and 1 must have been last by the branch test. Regrouping therefore covers the maximum. Conversely, in the second forward branch an output first leaf 2 means the smaller input had the maximum on the root list. The interval had to reach the end to cover it. Hence the inverse cases are disjoint and exhaust both directions.
+
+We read the final case of~\cite[Definition 4]{BB} as the complement of the preceding cases, with identity at size zero. The explanatory test there must use the first leaf $f(T)$ of the inverse input throughout. For instance the forest $[1(2,3(4))]$, with parentheses listing children, has $f(T)=2$ and 1 last. Its correction is $[1(2(3),4)]$ with first leaf 3. Requiring $f(\theta(T))=2$ in the last-root alternative would miss this input.
+\end{proof}
+
+\section{The labelled split}
+Write $W=U m V$ at its minimum $m$. The actual-label join of~\cite[Theorem 2]{He} writes~\cite[Definition 5]{BB} as
+\begin{equation}\label{split}
+ F(W)= C(V)\join [B(U)].
+\end{equation}
+The right alphabet labels all earlier branches and the left alphabet with the sentinel labels the last branch. The correction acts only on the right factor, and is the identity on factors of size at most two, agreeing with the initial cases.
+
+By the minimum split of~\cite[Lemma 5]{K}, the word avoids precisely when both factors avoid and
+\begin{equation}\label{cross}
+ \text{every ascent top of } U \text{ exceeds every letter of } V .
+\end{equation}
+Failure supplies the ascent, $m$ and a larger letter to its right. Conversely a crossing occurrence needs a left ascent and a larger final letter on the right. An ascent beginning at $m$ cannot have a later smaller witness.
+
+Inductively, for nonempty $W$,
+\begin{align*}
+ \#\mathrm{roots}(F(W))=\#\mathrm{roots}(C(W))&=k(W)=1+k(V),\\
+ \Leaf(F(W))&=A(W)\cup\{\infty\},\\
+ \mathrm{parent}_{B(W)}(\infty)&=W_1,\\
+ \Leaf(C(W))&=A(W)\cup\{W_1\}.
+\end{align*}
+Indeed the last branch contributes the real leaves $A(U)$ and the sentinel. Its parent is $U_1$ if $U$ is nonempty and $m$ otherwise. The preceding branches supply $A(V)$ and, for nonempty $V$, the top $V_1$ of the ascent from $m$. Condition~\eqref{cross} gives the required leaf order. Lemma~\ref{cor} gives the assertions about $C$.
+
+Conversely the sentinel lies in the last branch. Its other labels form the left alphabet. The remaining nonroot labels form the right alphabet. Invert the last branch recursively and the earlier branches by inverse correction followed by recursion, in each case using relative ranks. The maximum of a nonempty right alphabet is a leaf and precedes every real leaf of the last branch. This proves~\eqref{cross}. Sizes decrease and empty factors are unique. Thus~\eqref{split} is bijective. This implements Definition 7 with the two factors of their respective lengths in Definition 6 and with the whole last branch, excluding the sentinel, used on the left.
+
+\section{Reading a cut from the word}
+\begin{lemma}\label{position}
+For every nonempty avoiding word $W$ on distinct positive integers the marks $b_i$ at descent bottoms run once through $N(W)\setminus\{\min W\}$. In $F(W)$,
+\[
+             (d_i,l_i)=(D_{b_i},L_{b_i}).
+\]
+\end{lemma}
+\begin{proof}
+The internal labels of $F(V)$ and $C(V)$ for nonempty $V$ are respectively $N(V)$ minus its least member and $N(V)$ minus $V_1$. Matching in increasing order leaves each label above $V_1$ fixed. Every other old internal label goes to its strict predecessor in $N(V)$, which exists since the least was excluded. By Lemma~\ref{cor} both coordinates are preserved by this matching.
+
+Induct on length, with empty and singleton cases immediate. Let $p$ be the position of $m$ in~\eqref{split}. For $i<p$, the left interval and record updates are exactly those in $U$, because every right interval of a retained record ends before $m$. For $i=p$ there is a descent precisely if $U$ is nonempty. Its mark is $\min U$ and its width is $k(U)$, the label and degree of the last branch root. For a descent in $V$ the left interval stays in $V$ and the only additional record is $m$. Its right block is $V$, so this is exactly the predecessor update just proved. The first letter of $V$ when present is an ascent top in $W$. These disjoint cases exhaust the internal labels and prove the degree formula. Truncated scans are initial segments of the same updates, so they too are defined.
+
+For the second coordinate group the summands by location. When $i,h$ are in $U$, both queries agree with those in $U$. When both are in $V$, $z>m$ and both bounds exclude $m$. By induction their internal sums give the left counts in the corresponding smaller forest. On the right, correction preserves that sum, with no need for separate preservation of its terms. The last branch lies to the right and adds nothing there. On the left the root of the last branch is below each internal threshold of $F(U)$ and is therefore transparent. The term $i<p=h$ vanishes.
+
+For $i\le p<h$ we have $z=m$. The strict bound on the left reads the actual label in the last branch. On the right each ascent top, including $V_1$, is a leaf of $C(V)$, and the inclusive bound on a descent completes the update to the internal label in $C(V)$. Thus the cross terms give exactly $H_{C(V)}(b_i)$ by~\eqref{balance}. These are all additional roots to the left. For $i=p$ they give the entire count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a permutation of length $n>0$, nonroot rank $r<n$ is represented by $r+1$ in the actual alphabet and the largest rank by $\infty$. Hence old real labels increase by one, the sentinel stays fixed and the new vertex is represented by 2 except for the empty parent.
+
+For $W=U1V$, the leaf rule produces $(U+1)\,1\,2\,(V+1)$, which avoids by~\eqref{cross}. In the right factor $2(V+1)$ the last branch is just the sentinel. The first correction case replaces it by a leftmost leaf 2. The other branches and the last branch of the full tree are precisely the translated old branches. Conversely, an ascent to 2 must come from 1. Deleting 1 creates at most a descent to 2, so it creates no forbidden occurrence. Subtracting one and reinserting recovers the word. The empty parent and singleton child give the same conclusion directly.
+
+For an interval, perform the prescribed operation in the proof. It preserves leaf order, leaves $k(W)-j+1$ roots and gives the new internal label 2 the pair $(j,a-1)$. Every old internal cut sees through this vertex. The resulting tree has a unique avoiding preimage, which satisfies all the selection tests by Lemma~\ref{position}. Conversely, the ascent-top test fixes all leaves. The internal marks are exactly the translated old ones and 2. The tests $M$ and $K$ fix all their pairs. Lemma~\ref{sep} and injectivity now give uniqueness.
+
+For a child of length at least two without ascent top 2, its unique mark 2 is the least internal label and a root. Promote its $j$ children in place and decrease old real labels by one. The resulting forest is valid, with $k=k(V)+j-1$ roots and $1\le a\le k(V)=k-j+1$. Its unique preimage passes the inverse test. Every passing parent regenerates the given child at that key and must therefore have that same forest. This proves both inverse laws. In particular for each $1\le i\le k$ the choice $j=k-i+1$ gives exactly $i$ starting positions producing root count $i$, in addition to the single leaf case of root count $k+1$.
+\end{proof}
+
+\section{Implementation and checks}
+Only values, positions, record counts, current bounds and a running difference are needed in a comparison. Each query is made afresh on the input or tentative output. The algorithm does not construct edges, simulate merges, evaluate a factor image, replay operations or compute ranks among avoiders. The fact that the full list of coordinates separates forests is used only in the proof.
+
+Here are optional filters when building one tentative output prefix $P$ by trying unused letters, backtracking at the last position still admitting a change. The target ascent-top set and record count are fixed.
+\begin{enumerate}
+\item If the least unused letter must be an ascent top it must be used next, since delaying it removes its last possible smaller predecessor. Dually the largest unused letter must be used next if required to be a nontop. Check the new letter's actual ascent status.
+\item After placing $x$, let $S$ be the remaining set. If nonempty, reject any earlier adjacent rise $s<t$ with $x<s<t<\max S$. This forces a forbidden occurrence, and every such occurrence is detected when its third letter is placed. The number of already fixed right minima is $f=k(P\,\min S)-1$, since all unused letters follow $P$. The final count must lie in $[f+1,f+|S|]$. For empty $S$ check the final count.
+\item At a new descent bottom $i$, the width is fixed and in any avoiding completion $Z$,
+\[
+ b_i(P)\le b_i(Z)\le \min I_i .
+\]
+Indeed the left records are fixed. Each right block stays fixed or grows on the right, so its set of nontops can only grow. The predecessor update is nondecreasing in the incoming value, including at the switch to the identity. Enlarging the set increases the result weakly and no update exceeds the incoming value. Induction over the records proves the bounds. The prefix avoids by the previous test.
+\item Keep the prefix only if the width and interval can match some input descent with the appropriate unit translation. In the forward case also allow width $j$ and interval containing 2. In the reverse case the input mark 2 would translate to 1, below every possible output descent mark. No injectivity of these preliminary matches is assumed. Always apply the full tests at completion.
+\end{enumerate}
+Every prefix of a true answer survives. For maximum length $N$, a scan costs $O(N^2)$ comparisons and a complete test $O(N^4)$ operations, including the search for matching positions. There are at most $\sum_{r=0}^N N!/(N-r)!$ prefixes. Each can try at most $N$ letters at $O(N^3)$ cost per trial. Both algorithms therefore have upper bound $O(N!N^4)$ and use $O(N)$ words of $O(\log(N+2))$ bits. This is an upper bound only.
+
+\begin{center}
+\begin{tabular}{c@{\quad}ccccccc}
+\toprule
+Parent&$\E$&$(1,1)$&$(2,1)$&$(3,1)$&$(1,2)$&$(2,2)$&$(1,3)$\\
+\midrule
+123&1234&1423&1324&2134&1342&2413&2341\\
+213&3124&3142&3214&---&3241&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $1423$, position 3 starts at 4 and the record 1 changes its mark to 2 using the block $423$. At $h=4$ the strict bound leaves the left value at 4. The top 3 contributes zero. Using the global mark 2 instead gives the wrong key $(2,1)$. For $1243$ there is an ascent to 2, giving parent $132$ and $\E$. For $263514$, positions 3 and 5 have triples $(b,d,l)=(3,1,1),(2,3,1)$, giving parent $14235$ and key $(2,3)$. Swapping the first two singleton-interval keys at $123$ and also swapping their inverses preserves round trips but fails both individual tests.
+
+\paragraph{Reproducibility.}
+The accompanying Lean proofs formalize the two directions of Theorem~\ref{main}, the correction and the prefix conditions. The implementation costs above refer to the word algorithms. The Python programs and the cost model are outside the formal proof. The package includes a separate reference computation of the tree operations.
+\paragraph{Contributions.}
+Bowen Zuo discussed the approach and coordinated the research. Xiaojuan Luo supervised its mathematical direction. Bowen Zuo provided the ideas, decisions and methods. AI assisted with writing code and preparing the manuscript. There is no grant number for this work.
+
+\begin{thebibliography}{9}
+\bibitem{BB} N. Beaton and N. Britt, \emph{23-1-4 avoiding permutations and the powered Catalan numbers}, \href{https://arxiv.org/abs/2612.16039v2}{arXiv:2612.16039v2} (2026).
+\bibitem{He} Z. He, \emph{Direct generation and streaming Callan-tree evaluation for vincular avoidance}, \href{https://github.com/eli3360593302-hue/published-preprints/tree/9f80b1ddcb3cdb6ec0ef52d94fd6ecf01cbf8903/papers/n1212-direct-callan-execution/v1.0}{version 1.0, repository snapshot of 27 December 2026}.
+\bibitem{K} Solved problems project, \emph{Six statistics on powered Catalan objects}, \href{https://github.com/Kazeshima/solved-problems/tree/66356f42da49b607c03d789658cc5fc80afdb701/problems/lin-fu-powered-catalan}{repository snapshot of 12 December 2026}.
+\end{thebibliography}
+\end{document}

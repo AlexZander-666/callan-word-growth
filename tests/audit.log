@@ -1,0 +1,38 @@
+direct bb171c192778880f072b002dc27d0261727fc3d7a2273601e71cb6ca6887bc1a
+imports ['from itertools import permutations']
+records enumerate min sum
+tops zip
+legal any enumerate zip
+desc len range
+left
+breadth left records
+mark left len max min range
+contribution breadth int mark min
+extra breadth contribution desc len mark next range sum
+consistent breadth contribution desc len mark max next range
+orders legal permutations tops
+children consistent extra orders records tops tuple
+parents consistent extra len orders records tops tuple
+child children next
+parent next parents
+acyclic, no oracle, no file/cache API
+REJECT sync [(1, 1), (2, 1)] [(1, 3, 2, 4), (1, 4, 2, 3)]
+123 leaf 1234 4 ((1, 2, 3), 'leaf')
+123 (1, 1) 1423 3 ((1, 2, 3), (1, 1))
+123 (2, 1) 1324 3 ((1, 2, 3), (2, 1))
+123 (3, 1) 2134 3 ((1, 2, 3), (3, 1))
+123 (1, 2) 1342 2 ((1, 2, 3), (1, 2))
+123 (2, 2) 2413 2 ((1, 2, 3), (2, 2))
+123 (1, 3) 2341 1 ((1, 2, 3), (1, 3))
+append [(1, 2, 3, 4), (1, 2, 4, 3), (1, 3, 4, 2), (2, 3, 4, 1)] missing 4 extraneous 1
+synchronized fault [(1, 1), (2, 1)] [(1, 3, 2, 4), (1, 4, 2, 3)] set, labels, roundtrip PASS; exact keys REJECT
+213 leaf 3124 3 ((2, 1, 3), 'leaf')
+213 (1, 1) 3142 2 ((2, 1, 3), (1, 1))
+213 (2, 1) 3214 2 ((2, 1, 3), (2, 1))
+213 (1, 2) 3241 1 ((2, 1, 3), (1, 2))
+theta fault (1, 2, 4, 3) Psi ((1, 3, 2), 'leaf') Gamma ((1, 2, 3), (1, 1))
+theta fault (1, 4, 2, 3) Psi ((1, 2, 3), (1, 1)) Gamma ((1, 3, 2), 'leaf')
+boundary and faults OK
+REJECT global (1, 4, 2, 3) position 3 correct a−1 0 fault 1 reference (1, 1)
+REJECT position (2, 5, 3, 1, 4) position 3 correct a−1 1 fault 0 reference (2, 1)
+REJECT omit_boundary (3, 1, 4, 5, 2) position 2 correct a−1 2 fault 1 reference (3, 1)

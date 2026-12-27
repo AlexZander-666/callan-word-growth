@@ -1,0 +1,6 @@
+direct.py acyclic functions 15 imports ['permutations']
+wrong index and forbidden import rejected
+direct empty and singleton OK
+select_word.py acyclic functions 6 imports ['LEAF', 'breadth', 'consistent', 'desc', 'extra', 'left', 'legal', 'mark', 'records', 'tops']
+wrong index and forbidden import rejected
+select_word empty and singleton OK
